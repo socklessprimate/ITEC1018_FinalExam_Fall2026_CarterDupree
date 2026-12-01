@@ -1,0 +1,47 @@
+Module main()
+
+    Declare String phrase, currentCharacter
+    Declare String cleanPhrase = ""
+    Declare String reversedPhrase = ""
+    Declare Integer index
+    Declare Integer charCount = 0
+    Declare Integer wordCount = 0
+    Declare Boolean inWord = False
+
+
+    Display "Enter a sentence or phrase: "
+    Input phrase
+
+    For index = 0 To length(phrase) - 1
+        Set currentCharacter = substring(phrase, index, index)
+
+        If currentCharacter != " " Then
+            Set charCount = charCount + 1
+
+            If isLetter(currentCharacter) OR isDigit(currentCharacter) Then
+                Set cleanPhrase = append(cleanPhrase, toUpper(currentCharacter))
+            End If
+
+            If != inWord Then
+                Set wordCount = wordCount + 1
+                Set inWord = True
+            End If
+        Else
+            Set inWord = False
+        End If
+    End For
+
+    For index = length(cleanPhrase) - 1 Down To 0
+        Set currentCharacter = substring(cleanPhrase, index, index)
+        Set reversedPhrase = append(reversedPhrase, currentCharacter)
+    End For
+
+    Display "Characters (exclusing spaces): ", charCount
+    Display "Word count: ", wordCount
+
+    If cleanPhrase == reversedPhrase Then
+        Display "This phrase is a palindrome."
+    Else
+        Display "This phrase is != a palindrome."
+    End If
+End Module

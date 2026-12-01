@@ -1,0 +1,43 @@
+Module main()
+
+    Constant Integer SIZE = 10
+
+    Declare Real prices[SIZE]
+
+    Declare Integer index
+    Declare Real highest, lowest, average
+    Declare Real total = 0.0
+
+    For index = 0 To SIZE - 1
+        Display "Enter price for product ", index + 1, ": "
+        Input prices[index]
+    End For
+
+    Set highest = prices[0]
+    Set lowest = prices[0]
+
+    For index = 0 To SIZE - 1
+        Set total = total + prices[index]
+
+        If prices[index] > highest Then
+            Set highest = prices[index]
+        End If
+
+        If prices[index] < lowest Then
+            Set lowest = prices[index]
+        End If
+    End For
+
+    Set average = total / SIZE
+
+    Display "Highest price: ", currencyFormat(highest)
+    Display "Lowest price: ", currencyFormat(lowest)
+    Display "Average price: ", currencyFormat(average)
+
+    Display "Prices greater than the average: "
+    For index = 0 To SIZE - 1
+        If prices[index] > average Then
+            Display currencyFormat(prices[index])
+        End If
+    End For
+End Module

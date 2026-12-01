@@ -1,0 +1,26 @@
+Module main()
+
+    Declare InputFile classFile
+    Declare OutputFile rosterFile
+
+    Declare String studentName
+    Declare Integer studentCount = 0
+
+    Open classFile "classlist.txt"
+    Open rosterFile "roster.txt"
+
+    Write rosterFile "Class Roster"
+
+    While NOT eof(classFile)
+        Read classFile studentName
+
+        Set studentCount = studentCount + 1
+
+        Write rosterFile toUpper(studentName)
+    End While
+    
+    Close classFile
+    Close rosterFile
+
+    Display "The total number of students is ", studentCount
+End Module

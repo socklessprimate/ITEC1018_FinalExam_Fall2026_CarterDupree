@@ -1,0 +1,15 @@
+Module main()
+
+    Declare Integer courseNumber
+
+    Display "Enter a valid course number. Course number must be an even whole number between 1000 and 9999: "
+    Input courseNumber
+
+    WHILE courseNumber < 1000 OR courseNumber > 9999 OR courseNumber MOD 2 != 0
+        Display "Error: Course number must be an even integer (whole number) between 1000 and 9999."
+        Display "Please enter a valid course number: "
+        Input courseNumber
+    End WHILE
+
+    Display "Course number ", courseNumber, " has been accepted."
+End Module

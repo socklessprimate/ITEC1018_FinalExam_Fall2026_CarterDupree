@@ -1,0 +1,105 @@
+Module main()
+    Declare Real gpa
+    Declare Integer sat, act
+    Declare Boolean qualified
+
+    Set gpa = getGPA()
+    Set sat = getSAT()
+    Set act = getACT()
+
+    Set qualified = isEligible(gpa, sat, act)
+
+    Call showResults(gpa, sat, act, qualified)
+End Module
+
+
+// Input functions.
+
+Function Real getGPA()
+    Declare Real tempGPA
+
+    Display "Enter the student's GPA: "
+    Input tempGPA
+
+    While tempGPA < 0.0
+        Display "Student's GPA cannot be less than zero. Please re-enter the student's GPA: "
+        Input tempGPA
+    End While
+
+    Return tempGPA
+End Function
+
+
+Function Integer getSAT()
+    Declare Integer tempSAT
+
+    Display "Enter the student's SAT score, or enter 0 if the student did not take the SAT: "
+    Input tempSAT
+
+    While tempSAT < 0
+        Display "Student's SAT score cannot be less than zero. Please re-enter the student's SAT score: "
+        Input tempSAT
+    End While
+
+    Return tempSAT
+End Function
+
+
+Function Integer getACT()
+    Declare Integer tempACT
+
+    Display "Enter the student's ACT score, or enter 0 if the student did not take the ACT: "
+    Input tempACT
+
+    While tempACT < 0
+        Display "Student's ACT score cannot be less than zero. Please re-enter the student's ACT score: "
+        Input tempACT
+    End While
+
+    Return tempACT
+End Function
+
+
+// Eligibility checker.
+
+Function Boolean isEligible(Real gpa, Integer sat, Integer act)
+    Constant Real MIN_GPA = 3.5
+    Constant Integer MIN_SAT = 1200
+    Constant Integer MIN_ACT = 25
+
+    Declare Boolean ruEligible
+
+    IF ( gpa >= MIN_GPA ) AND ( sat >= MIN_SAT OR act >= MIN_ACT ) THEN
+        Set ruEligible = True
+    Else
+        Set ruEligible = False
+    End IF
+
+    Return ruEligible
+End Function
+
+
+// Output module.
+
+Module showResults(Real gpa, Integer sat, Integer act, Boolean qualified)
+    Declare String eligible
+
+    IF ( qualified == True ) THEN
+        Set eligible = "Congratulations! You have qualified!"
+    ELSE IF ( qualified == False ) THEN
+        Set eligible = "You have not qualified."
+    ELSE
+        Set eligible = "Error: Could not determine eligibility. Please try again."
+    End IF
+
+    Display " "
+    Display " --- RESULTS --- "
+    Display " "
+    Display "GPA: ", gpa
+    Display " "
+    Display "SAT: ", sat
+    Display " "
+    Display "ACT: ", act
+    Display " "
+    Display eligible
+End Module

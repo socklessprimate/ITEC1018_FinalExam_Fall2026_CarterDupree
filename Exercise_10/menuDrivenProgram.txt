@@ -1,0 +1,120 @@
+Module main()
+
+    Declare Integer menuChoice
+
+    Do
+        Call displayMenu()
+
+        Display "Enter your choice (1-4): "
+        Input menuChoice
+
+        While menuChoice < 1 OR menuChoice > 4
+            Display "Error: Invalid selection. Please enter 1, 2, 3, or 4."
+            Display "Enter your choice (1-4): "
+            Input menuChoice
+        End While
+
+
+        Select menuChoice
+            Case 1:
+                Call handleCircle()
+            Case 2:
+                Call handleRectangle()
+            Case 3:
+                Call handleTriangle()
+            Case 4:
+                Display "Exiting the program..."
+        End Select
+
+        
+        Display " "
+    While menuChoice != 4
+End Module
+
+
+
+Module displayMenu()
+    Display " --- Area Calculator --- "
+    Display " "
+    Display "1. Calculate the area of a circle."
+    Display " "
+    Display "2. Calculate the area of a rectangle."
+    Display " "
+    Display "3. Calculate the area of a triangle."
+    Display " "
+    Display "4. Exit the program."
+End Module
+
+
+
+Module handleCircle()
+    Declare Real radius, area
+
+    Display "Enter the circle's radius: "
+    Input radius
+
+    Display " "
+
+    Set area = calculateCircleArea(radius)
+    Display "The area of the circle is: ", area
+   
+    Display " "
+End Module
+
+
+
+Function Real calculateCircleArea(Real radius)
+    Constant Real PI = 3.14159
+    Return PI * radius ^ 2
+End Function
+
+
+
+Module handleRectangle()
+    Declare Real length, width, area
+
+    Display "Enter the rectangle's length: "
+    Input length
+
+    Display " "
+
+    Display "Enter the rectangle's width: "
+    Input width
+
+    Display " "
+
+    Set area = calculateRectangleArea(length, width)
+    Display "The area of the rectangle is ", area
+    
+    Display " "
+End Module
+
+
+Function Real calculateRectangleArea(Real length, Real width)
+    Return length * width
+End Function
+
+
+Module handleTriangle()
+    Declare Real base, height, area
+
+    Display "Enter the triangle's base: "
+    Input base
+
+    Display " "
+
+    Display "Enter the triangle's height: "
+    Input height
+
+    Display " "
+
+    Set area = calculateTriangleArea(base, height)
+    Display "The area of the triangle is ", area
+
+    Display " "
+End Module
+
+
+Function Real calculateTriangleArea(Real base, Real height)
+    Return 0.5 * base * height
+End Function

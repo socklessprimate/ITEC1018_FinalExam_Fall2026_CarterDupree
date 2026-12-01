@@ -1,0 +1,66 @@
+Module main()
+    Declare Real loanAmount
+    Declare Real annualRate
+    Declare Integer years
+    Declare Real monthlyPayment
+
+    Call getLoanInfo(loanAmount, annualRate, years)
+
+    Set monthlyPayment = calcPayment(loanAmount, annualRate, years)
+
+    Call showResults(monthlyPayment)
+End Module
+
+
+Module getLoanInfo(Real Ref loanAmount, Real Ref annualRate, Integer Ref years)
+    Display "Enter the desired loan amount: "
+    Input loanAmount
+
+    WHILE loanAmount <= 0
+        Display "Error. Loan amount cannot be less than or equal to 0. Please re-enter desired loan amount: "
+        Input loanAmount
+    End WHILE
+
+    Display "When entering the interest rate, use the following format."
+    Display "If your interest rate is 7.2%, enter 7.2 when prompted."
+    Display " "
+    Display "Enter the annual interest rate: "
+    Input annualRate
+
+    WHILE annualRate < 0
+        Display "Error. Interest rate cannot be less than 0. Please re-enter interest rate: "
+        Input annualRate
+    End WHILE
+
+    Display "Enter the length of the loan term in years: "
+    Input years
+
+    WHILE years <= 0
+        Display "Error. Loan term must be at least 1 year. Please re-enter desired loan term: "
+        Input years
+    End WHILE
+End Module
+
+
+Function Real calcPayment(Real loanAmount, Real annualRate, Integer years)
+    Constant Integer MONTHS_PER_YEAR = 12
+    Constant Real PERCENT_DIVISOR = 100.0
+
+    Declare Real monthlyRate
+    Declare Integer numPayments
+    Declare Real compoundFactor
+
+    Set monthlyRate = (annualRate / PERCENT_DIVISOR) / MONTHS_PER_YEAR
+    Set numPayments = years * MONTHS_PER_YEAR
+    Set compoundFactor = (1 + monthlyRate) ^ numPayments 
+
+    Return loanAmount * (monthlyRate * compoundFactor) / (compoundFactor - 1)
+End Function
+
+
+Module showResults(Real monthlyPayment)
+    Display " "
+    Display " --- RESULTS --- "
+    Display " "
+    Display "The monthly payment for this loan would be ", currencyFormat(monthlyPayment), "."
+End Module

@@ -1,0 +1,79 @@
+Module main()
+
+    Declare Integer numItems
+    Declare Real price, subtotal, tax, total
+
+    Set numItems = getItemCount()
+    Set price = getItemPrice()
+
+    Set subtotal = calcSubtotal(numItems, price)
+    Set tax = calcTax(subtotal)
+    Set total = calcTotal(subtotal, tax)
+
+    Call showReceipt(subtotal, tax, total)
+
+End Module
+
+
+// User input functions.
+
+Function Integer getItemCount()
+
+    Declare Integer count
+
+    Display "Enter the number of items purchased: "
+    Input count
+
+    Return count
+
+End Function
+
+Function Real getItemPrice()
+
+    Declare Real pricePItem
+
+    Display "Enter the price per item: "
+    Input pricePItem
+
+    Return pricePItem
+
+End Function
+
+
+// Calculation functions.
+
+Function Real calcSubtotal(Integer numItems, Real price)
+    
+    Return numItems * price
+
+End Function
+
+
+Function Real calcTax(Real subtotal)
+
+    Constant Real TAX_RATE = 0.08
+
+    Return subtotal * TAX_RATE
+
+End Function
+
+
+Function Real calcTotal(Real subtotal, Real tax)
+
+    Return subtotal + tax
+
+End Function
+
+// Output module.
+
+Module showReceipt(Real subtotal, Real tax, Real total)
+
+    Display " "
+    Display " --- Order Receipt --- "
+    Display "Subtotal: ", currencyFormat(subtotal)
+    Display " "
+    Display "Sales Tax: ", currencyFormat(tax)
+    Display " "
+    Display "Total: ", currencyFormat(total)
+
+End Module

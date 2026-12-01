@@ -1,0 +1,75 @@
+Module main()
+    Declare Integer numStudents
+    Declare Real totalScore
+    Declare Integer highScoreCount
+    Declare Real average
+
+    Set numStudents = getHeadCount()
+    Call gatherScores(numStudents, totalScore, highScoreCount)
+    Set average = calcAverage(totalScore, numStudents)
+
+    Call showResults(average, highScoreCount)
+End Module
+
+
+
+
+
+Function Integer getHeadCount()
+    Declare Integer headCount
+
+    Display "Enter the number of students: "
+    Input headCount
+
+    WHILE headCount < 1
+        Display "Error: Number of students must be at least 1. Please re-enter the number of students: "
+        Input headCount
+    End WHILE
+
+    Return headCount
+End Function
+
+
+Module gatherScores(Integer numStudents, Real Ref totalScore, Integer Ref highScoreCount)
+    Constant Integer MAX_SCORE = 100
+    Constant Integer MIN_SCORE = 0
+    Constant Integer HIGH_SCORE = 90
+
+    Set totalScore = 0.0
+    Set highScoreCount = 0
+
+    Declare Real score = 0
+    Declare Integer index = 0
+
+    FOR index = 1 To numStudents
+        Display "Enter score for student #", index, ": "
+        Input score
+
+        WHILE score < MIN_SCORE OR score > MAX_SCORE
+            Display "Error: Score cannot be less than 0 or greater than 100. Please re-enter the student's score: "
+            Input score
+        End WHILE
+
+        IF score >= HIGH_SCORE THEN
+            Set highScoreCount = highScoreCount + 1
+        End IF
+
+        Set totalScore = totalScore + score
+    End FOR
+End Module
+
+
+Function Real calcAverage(Real totalScore, Integer numStudents)
+    Return totalScore / numStudents
+End Function
+
+
+Module showResults(Real average, Integer highScoreCount)
+
+    Display " "
+    Display " --- RESULTS --- "
+    Display " "
+    Display "High performers: ", highScoreCount
+    Display " "
+    Display "Average score: ", average
+End Module

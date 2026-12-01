@@ -1,0 +1,70 @@
+Class InventoryItem
+    Private String itemName
+    Private Integer quantity
+    Private Real price
+
+
+
+    Public Module InventoryItem(String name, Integer qnty, Real itemPrice)
+        Set itemName = name
+        Set quantity = qnty
+        Set price = itemPrice
+    End Module
+
+
+
+    Public Function String getItemName()
+        Return itemName
+    End Function
+
+    Public Function Integer getQuantity()
+        Return quantity
+    End Function
+
+    Public Function Real getPrice()
+        Return price
+    End Function
+
+
+
+    Public Module setQuantity(Integer qnty)
+        Set quantity = qnty
+    End Module
+
+    Public Function Real calculateValue()
+        Return quantity * price
+    End Function
+
+
+
+    Public Module displayItem()
+        Display "Item Name: ", itemName
+        Display "Quantity: ", quantity
+        Display "Price: ", currencyFormat(price)
+        Display "Total Value: ", currencyFormat(calculateValue())
+    End Module
+End Class
+
+
+// ---
+
+
+Module main()
+
+    Declare InventoryItem item001
+    Declare InventoryItem item002
+
+    Set item001 = New InventoryItem("New! Elder Scrolls V: Skyrim: Special Collector's Edition Upgrade DLC (For LG Smart Fridge)", 27, 99.99)
+    Set item002 = New InventoryItem("LG Smart Fridge", 8, 9.99)
+
+
+    Display " --- Initial Inventory --- "
+    Call item001.displayItem()
+    Display " "
+    Call item002.displayItem()
+
+
+    Display " "
+    Display " --- Current Inventory --- "
+    Call item001.setQuantity(26)
+    Call item001.displayItem()
